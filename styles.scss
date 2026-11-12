@@ -64,7 +64,7 @@ div.mbseasytoggle:not(.link) {
     background-color: #fff;
     padding: 0;
     border-radius: 3rem;
-    border: 1px solid var(--mds-border-default, var(--bs-border-color));
+    border: 1px solid var(--mds-border-default, var(--color-easyforms-border, var(--bs-border-color)));
     transition: background-color 0.25s;
     // Change background only if hovering child inactive.
     pointer-events: none;
@@ -72,18 +72,20 @@ div.mbseasytoggle:not(.link) {
         pointer-events: auto;
     }
     &:hover {
-        background-color: var(--mds-bg-surface-subtle, var(--bs-gray-100));
+        background-color: var(--mds-bg-surface-subtle, var(--color-gray-light, var(--bs-gray-100)));
     }
 }
-.dark div.mbseasytoggle:not(.link) {
-    background-color: var(--mds-bg-surface-default, var(--bs-body-bg));
-    border-color: var(--mds-bg-surface-strong, var(--bs-secondary-bg));
+// The .dark selector is needed for Moodle 5.2, where theme_mebis sets html.dark instead of data-bs-theme.
+.dark div.mbseasytoggle:not(.link),
+[data-bs-theme="dark"] div.mbseasytoggle:not(.link) {
+    background-color: var(--mds-bg-surface-default, var(--color-content-bg, var(--bs-body-bg)));
+    border-color: var(--mds-bg-surface-strong, var(--color-input-bg-disabled, var(--bs-secondary-bg)));
     &:hover  {
-        background-color: var(--mds-bg-surface-strong, var(--bs-secondary-bg));
+        background-color: var(--mds-bg-surface-strong, var(--color-input-bg-disabled, var(--bs-secondary-bg)));
     }
 }
 .contrast div.mbseasytoggle:not(.link) {
-    border: 2px solid var(--mds-border-default, var(--bs-border-color));
+    border: 2px solid var(--mds-border-default, var(--color-input-border, var(--bs-border-color)));
 }
 
 .mbseasytoggle div {
@@ -101,18 +103,19 @@ div.mbseasytoggle:not(.link) {
         border-radius: 3rem;
     }
     .active {
-        background-color: var(--mds-bg-surface-strong, var(--bs-gray-200));
+        background-color: var(--mds-bg-surface-strong, var(--color-neutral-100, var(--bs-gray-200)));
         cursor: inherit;
     }
     & > div.active:hover {
-        background-color: var(--mds-bg-surface-strong, var(--bs-gray-200));
+        background-color: var(--mds-bg-surface-strong, var(--color-neutral-100, var(--bs-gray-200)));
     }
 }
 
-.dark .mbseasytoggle .active {
-    background-color: var(--mds-bg-surface-subtle, var(--bs-gray-100));
+.dark .mbseasytoggle .active,
+[data-bs-theme="dark"] .mbseasytoggle .active {
+    background-color: var(--mds-bg-surface-subtle, var(--color-gray-light, var(--bs-gray-100)));
     &:hover {
-        background-color: var(--mds-bg-surface-subtle, var(--bs-gray-100));
+        background-color: var(--mds-bg-surface-subtle, var(--color-gray-light, var(--bs-gray-100)));
     }
 }
 
