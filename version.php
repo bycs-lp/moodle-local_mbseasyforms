@@ -21,8 +21,9 @@
  * @copyright Franziska Hübler, Tobias Garske, ISB Bayern
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version  = 2026082400;
+$plugin->version  = 2026120200;
 $plugin->requires  = 2024042200; // Support for 4.4 and above, due to Hook API.
 $plugin->component = 'local_mbseasyforms';

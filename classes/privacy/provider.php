@@ -32,7 +32,6 @@ use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\approved_userlist;
 
-
 /**
  * Privacy Subsystem implementation for local_mbseasyforms.
  *
