@@ -140,6 +140,12 @@ div.mbseasytoggle:not(.link) {
     .btn {
         white-space: nowrap;
     }
+
+    // Below lg the link wraps to a second row, which the fixed-height sticky footer clips.
+    // The same link is also shown at the end of the form.
+    @media (max-width: 991.98px) {
+        display: none;
+    }
 }
 
 @media (max-width: 420px) {

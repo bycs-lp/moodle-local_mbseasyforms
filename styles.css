@@ -137,6 +137,11 @@ div.mbseasytoggle:not(.link):hover {
 .stickyfooter .mbseasytoggle.link.stickyfooterlink .btn {
   white-space: nowrap;
 }
+@media (max-width: 991.98px) {
+  .stickyfooter .mbseasytoggle.link.stickyfooterlink {
+    display: none;
+  }
+}
 
 @media (max-width: 420px) {
   div.mbseasytoggle:not(.link) {
