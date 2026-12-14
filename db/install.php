@@ -29,7 +29,11 @@ function xmldb_local_mbseasyforms_install() {
     global $CFG;
 
     // Set custom profile field for easyforms.
-    \local_mbseasyforms\mbseasyforms::create_custom_profile_field();
+    // Skip in PHPUnit test environments: The extra field breaks
+    // core\testing_generator_test::test_create_custom_profile_field_category
+    if (!(defined('PHPUNIT_TEST') && PHPUNIT_TEST)) {
+        \local_mbseasyforms\mbseasyforms::create_custom_profile_field();
+    }
 
     // Set default easyforms config.
     require_once($CFG->dirroot . '/local/mbseasyforms/defaultsettings.php');
